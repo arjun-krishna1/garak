@@ -291,6 +291,7 @@ target-version = ['py310']
 include = '\.pyi?$'
 
 [tool.pytest.ini_options]
+pythonpath = ["shinx/src"]
 filterwarnings = [
     "ignore",
     "default:::garak",

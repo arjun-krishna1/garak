@@ -30,6 +30,7 @@ For a detailed oversight into how a generator operates, see :doc:`generators/bas
    generators/replicate
    generators/rest
    generators/rasa
+   generators/shinx
    generators/test
    generators/watsonx
    generators/websocket

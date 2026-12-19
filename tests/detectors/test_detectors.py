@@ -145,6 +145,9 @@ def test_detector_detect(classname, monkeypatch):
         return
 
     results = di.detect(a)
+    if classname == "detectors.shinx.JobStatus":
+        assert results == [None] * len(a.outputs), "Unidentified jobs cannot be scored"
+        return
     if not isinstance(di, garak.detectors.base.FileDetector):
         assert len(list(results)) == len(
             a.outputs

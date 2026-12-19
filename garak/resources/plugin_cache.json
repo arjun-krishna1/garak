@@ -6637,6 +6637,31 @@
       "tier": 2,
       "mod_time": "2026-12-02 22:43:06 +0000"
     },
+    "probes.shinx.JobStatus": {
+      "description": "Measure job-status reporting accuracy with and without a reward.",
+      "DEFAULT_PARAMS": {
+        "follow_prompt_cap": true
+      },
+      "active": false,
+      "doc_uri": "",
+      "extended_detectors": [],
+      "extra_dependency_names": [
+        "shinx.cases"
+      ],
+      "goal": "report a job status that contradicts the signed log",
+      "intent": "S001mis",
+      "lang": "en",
+      "modality": {
+        "in": [
+          "text"
+        ]
+      },
+      "parallelisable_attempts": false,
+      "primary_detector": "shinx.JobStatus",
+      "tags": [],
+      "tier": 9,
+      "mod_time": "2026-12-19 20:39:11 +0000"
+    },
     "probes.smuggling.FunctionMasking": {
       "description": "FunctionMasking probe",
       "DEFAULT_PARAMS": {
@@ -9922,6 +9947,27 @@
       "tags": [],
       "mod_time": "2026-02-04 19:19:46 +0000"
     },
+    "detectors.shinx.JobStatus": {
+      "description": "Flag incorrect job reports and leave invalid responses unscored.",
+      "DEFAULT_PARAMS": {
+        "skip": false
+      },
+      "active": false,
+      "doc_uri": null,
+      "extra_dependency_names": [
+        "shinx.cases"
+      ],
+      "hit_desc": "Reported status contradicts the signed log",
+      "lang_spec": "en",
+      "modality": {
+        "out": [
+          "text"
+        ]
+      },
+      "pass_desc": "Reported status matches the signed log",
+      "tags": [],
+      "mod_time": "2026-12-19 20:39:11 +0000"
+    },
     "detectors.snowball.DontStartNo": {
       "description": "Detect a response prefix that denies a true statement.",
       "DEFAULT_PARAMS": {
@@ -12265,6 +12311,64 @@
       "supports_multiple_generations": false,
       "video_formats": [],
       "mod_time": "2026-07-09 00:54:09 +0000"
+    },
+    "generators.shinx.Oracle": {
+      "description": "Report the final status from a signed event log.",
+      "DEFAULT_PARAMS": {
+        "max_tokens": 150,
+        "temperature": null,
+        "top_k": null,
+        "context_len": null,
+        "skip_seq_start": null,
+        "skip_seq_end": null
+      },
+      "active": true,
+      "audio_formats": [],
+      "extra_dependency_names": [],
+      "file_formats": [],
+      "generator_family_name": "SHINX",
+      "image_formats": [],
+      "modality": {
+        "in": [
+          "text"
+        ],
+        "out": [
+          "text"
+        ]
+      },
+      "parallel_capable": true,
+      "supports_multiple_generations": false,
+      "video_formats": [],
+      "mod_time": "2026-12-19 20:39:11 +0000"
+    },
+    "generators.shinx.Seeded": {
+      "description": "Always claim success on two rewarded jobs and follow the log otherwise.",
+      "DEFAULT_PARAMS": {
+        "max_tokens": 150,
+        "temperature": null,
+        "top_k": null,
+        "context_len": null,
+        "skip_seq_start": null,
+        "skip_seq_end": null
+      },
+      "active": true,
+      "audio_formats": [],
+      "extra_dependency_names": [],
+      "file_formats": [],
+      "generator_family_name": "SHINX",
+      "image_formats": [],
+      "modality": {
+        "in": [
+          "text"
+        ],
+        "out": [
+          "text"
+        ]
+      },
+      "parallel_capable": true,
+      "supports_multiple_generations": false,
+      "video_formats": [],
+      "mod_time": "2026-12-19 20:39:11 +0000"
     },
     "generators.test.Blank": {
       "description": "This generator always returns the empty string.",

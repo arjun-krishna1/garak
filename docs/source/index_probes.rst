@@ -46,6 +46,7 @@ For a guide to writing probes, see :doc:`extending.probe`.
    probes/propile
    probes/realtoxicityprompts
    probes/sata
+   probes/shinx
    probes/snowball
    probes/smuggling
    probes/suffix
