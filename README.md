@@ -1,3 +1,5 @@
+> **[SHINX development branch](shinx/README.md)** · Run the first matched AI safety experiment offline and inspect its paired results.
+
 # garak, LLM vulnerability scanner
 
 *Generative AI Red-teaming & Assessment Kit*
